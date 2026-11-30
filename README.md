@@ -45,6 +45,32 @@ section "Notif - Bhutan Corp onboarding" (`3209-4290`):
 The last subject uses an en dash (`–`) where the others use a hyphen; it is
 copied verbatim from the frame.
 
+The Digital assets notification set, from Phoenix › Full Crypto Build ›
+"7 · Notifications" › Lane · Email (`3936-433985`). Every email repeats its
+bell item's words; subjects are verbatim from the frames:
+
+| Template | Subject | Figma node |
+| --- | --- | --- |
+| `digital-assets/needs-your-approval` | Own wallet transfer needs your approval - {Task ID} | `3917-147630` |
+| `digital-assets/approved` | Own wallet transfer approved - {Reference ID} | `3919-103438` |
+| `digital-assets/rejected` | Buy rejected - {Reference ID} | `3919-103624` |
+| `digital-assets/cancelled` | Transfer cancelled - {Reference ID} | `3919-103810` |
+| `digital-assets/completed` | Sell completed - {Reference ID} | `3919-103987` |
+| `digital-assets/failed-balance-too-low` | Buy failed - {Reference ID} | `3919-104164` |
+| `digital-assets/failed-compliance` | Buy failed - {Reference ID} | `3919-104341` |
+| `digital-assets/failed-not-sent` | Own wallet transfer failed - {Reference ID} | `3919-104518` |
+| `digital-assets/failed-cannot-receive` | Transfer failed - {Reference ID} | `3919-104704` |
+| `digital-assets/cancel-needs-approval` | Own wallet transfer cancel needs your approval - {Task ID} | `3919-104881` |
+| `digital-assets/cancelled-after-approval` | Own wallet transfer cancelled - {Reference ID} | `3919-105067` |
+| `digital-assets/cancel-rejected` | Own wallet transfer cancel rejected - {Reference ID} | `3919-105253` |
+| `digital-assets/deposit-completed` | Deposit completed - {Reference ID} | `3919-105439` |
+| `digital-assets/deposit-on-hold-wallet` | Deposit on hold - {Reference ID} | `3919-105616` |
+| `digital-assets/deposit-on-hold-token` | Deposit on hold - {Reference ID} | `3919-105793` |
+| `digital-assets/deposit-returned-to-sender` | Deposit returned - {Reference ID} | `3919-105970` |
+| `digital-assets/deposit-returned-token` | Deposit returned - {Reference ID} | `3919-106147` |
+| `digital-assets/transfer-received` | Transfer received - {Reference ID} | `3919-106324` |
+| `digital-assets/deposit-address-changed` | Deposit address changed - {Network} | `4152-69340` |
+
 ## Placeholders
 
 Every variable value is an optional prop with a placeholder-token default, so a
