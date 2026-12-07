@@ -1,4 +1,5 @@
 import { Hr, Img, Link, Text } from "@react-email/components";
+import { Fragment } from "react";
 
 import { Block, M, SUPPORT_EMAIL, textBase } from "./email-base.js";
 
@@ -26,12 +27,29 @@ const APP_BADGES = [
   },
 ] as const;
 
+/** The DK Bank entity's legal-block lines. */
+export const DK_BANK_LEGAL_LINES = [
+  "Registration no.: L20211025BHU0635",
+  "No. 43, Norzin Lam, Thimphu, Bhutan 11001",
+] as const;
+
 export interface EmailFooterProps {
   /** Appends the "get the DK Bank app" block above the footer links. */
   appPromo?: boolean;
   supportEmail?: string;
   helpUrl?: string;
   privacyUrl?: string;
+  /**
+   * Phone number set before the support address in the automated-message
+   * note ("contact us at 8888 or email …"). Omitted, the note gives the
+   * address alone.
+   */
+  supportPhone?: string;
+  /**
+   * Legal-block lines under "© {year} DK Bank". Defaults to the DK Bank
+   * entity; the Digital assets emails pass their own.
+   */
+  legalLines?: readonly string[];
   /**
    * Copyright year in the legal block. Defaults to the current year, so the
    * committed `out/*.html` changes on 1 January — re-run `pnpm export` then.
@@ -44,6 +62,8 @@ export function EmailFooter({
   supportEmail = SUPPORT_EMAIL,
   helpUrl = `mailto:${SUPPORT_EMAIL}`,
   privacyUrl = "https://www.dk.bt/privacy-policy",
+  supportPhone,
+  legalLines = DK_BANK_LEGAL_LINES,
   year = new Date().getFullYear(),
 }: EmailFooterProps) {
   return (
@@ -53,6 +73,11 @@ export function EmailFooter({
         <Text style={footerNote}>
           This is an automated message. Please do not reply to this email. For any questions or
           support, please contact us at{" "}
+          {supportPhone ? (
+            <>
+              <span style={footerNotePhone}>{supportPhone}</span> or email{" "}
+            </>
+          ) : null}
           <Link href={`mailto:${supportEmail}`} style={footerNoteLink}>
             {supportEmail}
           </Link>
@@ -63,10 +88,12 @@ export function EmailFooter({
       <Block paddingTop={M.footerGap}>
         <Text style={{ ...footerMeta, lineHeight: M.metaLineHeight }}>
           © {year} DK Bank
-          <br />
-          Registration no.: L20211025BHU0635
-          <br />
-          No. 43, Norzin Lam, Thimphu, Bhutan 11001
+          {legalLines.map((line) => (
+            <Fragment key={line}>
+              <br />
+              {line}
+            </Fragment>
+          ))}
         </Text>
       </Block>
 
@@ -154,6 +181,11 @@ const footerNoteLink: React.CSSProperties = {
   color: "#262a2e",
   fontWeight: 500,
   textDecoration: "none",
+};
+
+const footerNotePhone: React.CSSProperties = {
+  color: "#262626",
+  fontWeight: 500,
 };
 
 const footerMeta: React.CSSProperties = {

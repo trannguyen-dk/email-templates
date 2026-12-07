@@ -1,31 +1,28 @@
 import { DigitalAssetEmail } from "../../components/digital-asset-email.js";
 
 /**
- * 7.8 · Failed: compliance
- * Subject: Buy failed - {Reference ID}
+ * 7.5 · Failed: compliance
+ * Subject: Buy Order Could Not Be Completed
  * Figma: Phoenix › Full Crypto Build › "7 · Notifications" › node 3919:104341.
  */
 export interface FailedComplianceEmailProps {
   firstName?: string;
   amount?: string;
-  usdAmount?: string;
   token?: string;
+  usdAmount?: string;
+  accountName?: string;
   referenceId?: string;
   date?: string;
-  accountName?: string;
-  /** Per-record link behind the button. */
-  url?: string;
 }
 
 export default function FailedComplianceEmail({
   firstName = "{First Name}",
   amount = "{Amount}",
-  usdAmount = "{USD Amount}",
   token = "{Token}",
+  usdAmount = "{USD Amount}",
+  accountName = "{Account Name}",
   referenceId = "{Reference ID}",
   date = "{Date}",
-  accountName = "{Account Name}",
-  url = "{url}",
 }: FailedComplianceEmailProps) {
   return (
     <DigitalAssetEmail
@@ -39,8 +36,6 @@ export default function FailedComplianceEmail({
         { label: "Status", value: "Failed" },
         { label: "Date", value: date },
       ]}
-      buttonLabel="View transaction"
-      url={url}
     />
   );
 }

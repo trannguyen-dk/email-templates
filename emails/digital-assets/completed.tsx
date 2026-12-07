@@ -1,31 +1,28 @@
 import { DigitalAssetEmail } from "../../components/digital-asset-email.js";
 
 /**
- * 7.6 · Completed
- * Subject: Sell completed - {Reference ID}
+ * 7.3 · Completed
+ * Subject: Sell Order Completed
  * Figma: Phoenix › Full Crypto Build › "7 · Notifications" › node 3919:103987.
  */
 export interface CompletedEmailProps {
   firstName?: string;
   amount?: string;
-  usdAmount?: string;
   token?: string;
+  usdAmount?: string;
+  accountName?: string;
   referenceId?: string;
   date?: string;
-  accountName?: string;
-  /** Per-record link behind the button. */
-  url?: string;
 }
 
 export default function CompletedEmail({
   firstName = "{First Name}",
   amount = "{Amount}",
-  usdAmount = "{USD Amount}",
   token = "{Token}",
+  usdAmount = "{USD Amount}",
+  accountName = "{Account Name}",
   referenceId = "{Reference ID}",
   date = "{Date}",
-  accountName = "{Account Name}",
-  url = "{url}",
 }: CompletedEmailProps) {
   return (
     <DigitalAssetEmail
@@ -39,8 +36,6 @@ export default function CompletedEmail({
         { label: "Status", value: "Completed" },
         { label: "Date", value: date },
       ]}
-      buttonLabel="View transaction"
-      url={url}
     />
   );
 }

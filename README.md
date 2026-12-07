@@ -46,30 +46,34 @@ The last subject uses an en dash (`–`) where the others use a hyphen; it is
 copied verbatim from the frame.
 
 The Digital assets notification set, from Phoenix › Full Crypto Build ›
-"7 · Notifications" › Lane · Email (`3936-433985`). Every email repeats its
-bell item's words; subjects are verbatim from the frames:
+"7 · Notifications" (`3936-425598`), email frames 7.2–7.24. Subjects are
+verbatim from each frame's subject line:
 
 | Template | Subject | Figma node |
 | --- | --- | --- |
-| `digital-assets/needs-your-approval` | Own wallet transfer needs your approval - {Task ID} | `3917-147630` |
-| `digital-assets/approved` | Own wallet transfer approved - {Reference ID} | `3919-103438` |
-| `digital-assets/rejected` | Buy rejected - {Reference ID} | `3919-103624` |
-| `digital-assets/cancelled` | Transfer cancelled - {Reference ID} | `3919-103810` |
-| `digital-assets/completed` | Sell completed - {Reference ID} | `3919-103987` |
-| `digital-assets/failed-balance-too-low` | Buy failed - {Reference ID} | `3919-104164` |
-| `digital-assets/failed-compliance` | Buy failed - {Reference ID} | `3919-104341` |
-| `digital-assets/failed-not-sent` | Own wallet transfer failed - {Reference ID} | `3919-104518` |
-| `digital-assets/failed-cannot-receive` | Transfer failed - {Reference ID} | `3919-104704` |
-| `digital-assets/cancel-needs-approval` | Own wallet transfer cancel needs your approval - {Task ID} | `3919-104881` |
-| `digital-assets/cancelled-after-approval` | Own wallet transfer cancelled - {Reference ID} | `3919-105067` |
-| `digital-assets/cancel-rejected` | Own wallet transfer cancel rejected - {Reference ID} | `3919-105253` |
-| `digital-assets/deposit-completed` | Deposit completed - {Reference ID} | `3919-105439` |
-| `digital-assets/deposit-on-hold-wallet` | Deposit on hold - {Reference ID} | `3919-105616` |
-| `digital-assets/deposit-on-hold-token` | Deposit on hold - {Reference ID} | `3919-105793` |
-| `digital-assets/deposit-returned-to-sender` | Deposit returned - {Reference ID} | `3919-105970` |
-| `digital-assets/deposit-returned-token` | Deposit returned - {Reference ID} | `3919-106147` |
-| `digital-assets/transfer-received` | Transfer received - {Reference ID} | `3919-106324` |
+| `digital-assets/needs-your-approval` | Action Required: Withdrawal Request Pending Your Approval | `3917-147630` |
+| `digital-assets/completed` | Sell Order Completed | `3919-103987` |
+| `digital-assets/failed-balance-too-low` | Buy Order Could Not Be Completed | `3919-104164` |
+| `digital-assets/failed-compliance` | Buy Order Could Not Be Completed | `3919-104341` |
+| `digital-assets/failed-not-sent` | Withdrawal Could Not Be Completed | `3919-104518` |
+| `digital-assets/failed-cannot-receive` | Transfer Could Not Be Completed | `3919-104704` |
+| `digital-assets/cancel-needs-approval` | Action Required: Withdrawal Cancel Request Pending Your Approval | `3919-104881` |
+| `digital-assets/deposit-completed` | Digital Asset Deposit Credited | `3919-105439` |
+| `digital-assets/deposit-on-hold-wallet` | Digital Asset Deposit Under Review | `3919-105616` |
+| `digital-assets/deposit-on-hold-token` | Digital Asset Deposit Under Review | `3919-105793` |
+| `digital-assets/deposit-returned-to-sender` | Digital Asset Deposit Returned | `3919-105970` |
+| `digital-assets/deposit-returned-token` | Digital Asset Deposit Returned | `3919-106147` |
+| `digital-assets/transfer-received` | Digital Assets Received | `3919-106324` |
 | `digital-assets/deposit-address-changed` | Deposit address changed - {Network} | `4152-69340` |
+| `digital-assets/own-wallet-transfer-created` | Withdrawal Request Created | `5264-42094` |
+| `digital-assets/dk-client-transfer-created` | Transfer Request Created | `5264-42239` |
+| `digital-assets/wallet-needs-your-approval` | Action Required: Wallet Request Pending Your Approval | `5038-253715` |
+| `digital-assets/wallet-approved` | Wallet Approved | `5038-253866` |
+| `digital-assets/wallet-rejected` | Wallet Request Not Approved | `5038-254011` |
+| `digital-assets/wallet-not-approved` | Wallet Could Not Be Approved | `5038-254156` |
+| `digital-assets/verify-your-wallet` | Action Required: Verify Your Digital Asset Wallet in CIB | `5099-41801` |
+| `digital-assets/more-information-needed` | Action Required: Additional Information Needed | `5099-41919` |
+| `digital-assets/wallet-request-created` | Wallet Request Created | `5099-42037` |
 
 ## Placeholders
 

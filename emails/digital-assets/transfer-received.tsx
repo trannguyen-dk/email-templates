@@ -1,31 +1,28 @@
 import { DigitalAssetEmail } from "../../components/digital-asset-email.js";
 
 /**
- * 7.19 · Transfer received
- * Subject: Transfer received - {Reference ID}
+ * 7.14 · Transfer received
+ * Subject: Digital Assets Received
  * Figma: Phoenix › Full Crypto Build › "7 · Notifications" › node 3919:106324.
  */
 export interface TransferReceivedEmailProps {
   firstName?: string;
-  amount?: string;
+  senderCompany?: string;
   token?: string;
+  amount?: string;
+  companyName?: string;
   referenceId?: string;
   date?: string;
-  companyName?: string;
-  senderCompany?: string;
-  /** Per-record link behind the button. */
-  url?: string;
 }
 
 export default function TransferReceivedEmail({
   firstName = "{First Name}",
-  amount = "{Amount}",
+  senderCompany = "{Sender Company}",
   token = "{Token}",
+  amount = "{Amount}",
+  companyName = "{Company Name}",
   referenceId = "{Reference ID}",
   date = "{Date}",
-  companyName = "{Company Name}",
-  senderCompany = "{Sender Company}",
-  url = "{url}",
 }: TransferReceivedEmailProps) {
   return (
     <DigitalAssetEmail
@@ -39,8 +36,6 @@ export default function TransferReceivedEmail({
         { label: "Status", value: "Completed" },
         { label: "Date", value: date },
       ]}
-      buttonLabel="View transaction"
-      url={url}
     />
   );
 }

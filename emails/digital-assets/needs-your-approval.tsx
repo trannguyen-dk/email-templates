@@ -2,7 +2,7 @@ import { DigitalAssetEmail } from "../../components/digital-asset-email.js";
 
 /**
  * 7.2 · Needs your approval
- * Subject: Own wallet transfer needs your approval - {Task ID}
+ * Subject: Action Required: Withdrawal Request Pending Your Approval
  * Figma: Phoenix › Full Crypto Build › "7 · Notifications" › node 3917:147630.
  */
 export interface NeedsYourApprovalEmailProps {
@@ -11,11 +11,10 @@ export interface NeedsYourApprovalEmailProps {
   amount?: string;
   token?: string;
   walletName?: string;
+  shortAddress?: string;
   fee?: string;
   taskId?: string;
   date?: string;
-  /** Per-record link behind the button. */
-  url?: string;
 }
 
 export default function NeedsYourApprovalEmail({
@@ -24,10 +23,10 @@ export default function NeedsYourApprovalEmail({
   amount = "{Amount}",
   token = "{Token}",
   walletName = "{Wallet Name}",
+  shortAddress = "{Short Address}",
   fee = "{Fee}",
   taskId = "{Task ID}",
   date = "{Date}",
-  url = "{url}",
 }: NeedsYourApprovalEmailProps) {
   return (
     <DigitalAssetEmail
@@ -36,14 +35,12 @@ export default function NeedsYourApprovalEmail({
       rows={[
         { label: "Type", value: "Own wallet" },
         { label: "Amount", value: `${amount} ${token}` },
-        { label: "To", value: walletName },
+        { label: "To", value: `${walletName} ${shortAddress}` },
         { label: "Fee", value: `${fee} ${token}` },
         { label: "Task ID", value: taskId },
         { label: "Status", value: "Pending" },
         { label: "Date", value: date },
       ]}
-      buttonLabel="Review request"
-      url={url}
     />
   );
 }

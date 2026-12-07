@@ -1,8 +1,8 @@
 import { DigitalAssetEmail } from "../../components/digital-asset-email.js";
 
 /**
- * 7.11 · Cancel needs approval
- * Subject: Own wallet transfer cancel needs your approval - {Task ID}
+ * 7.8 · Cancel needs approval
+ * Subject: Action Required: Withdrawal Cancel Request Pending Your Approval
  * Figma: Phoenix › Full Crypto Build › "7 · Notifications" › node 3919:104881.
  */
 export interface CancelNeedsApprovalEmailProps {
@@ -11,11 +11,10 @@ export interface CancelNeedsApprovalEmailProps {
   amount?: string;
   token?: string;
   walletName?: string;
+  shortAddress?: string;
   fee?: string;
   taskId?: string;
   date?: string;
-  /** Per-record link behind the button. */
-  url?: string;
 }
 
 export default function CancelNeedsApprovalEmail({
@@ -24,10 +23,10 @@ export default function CancelNeedsApprovalEmail({
   amount = "{Amount}",
   token = "{Token}",
   walletName = "{Wallet Name}",
+  shortAddress = "{Short Address}",
   fee = "{Fee}",
   taskId = "{Task ID}",
   date = "{Date}",
-  url = "{url}",
 }: CancelNeedsApprovalEmailProps) {
   return (
     <DigitalAssetEmail
@@ -36,14 +35,12 @@ export default function CancelNeedsApprovalEmail({
       rows={[
         { label: "Type", value: "Own wallet" },
         { label: "Amount", value: `${amount} ${token}` },
-        { label: "To", value: walletName },
+        { label: "To", value: `${walletName} ${shortAddress}` },
         { label: "Fee", value: `${fee} ${token}` },
         { label: "Task ID", value: taskId },
         { label: "Status", value: "Cancel requested" },
         { label: "Date", value: date },
       ]}
-      buttonLabel="Review request"
-      url={url}
     />
   );
 }

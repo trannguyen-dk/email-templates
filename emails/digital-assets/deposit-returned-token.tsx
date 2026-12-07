@@ -1,8 +1,8 @@
 import { DigitalAssetEmail } from "../../components/digital-asset-email.js";
 
 /**
- * 7.18 · Returned: token
- * Subject: Deposit returned - {Reference ID}
+ * 7.13 · Returned: token
+ * Subject: Digital Asset Deposit Returned
  * Figma: Phoenix › Full Crypto Build › "7 · Notifications" › node 3919:106147.
  */
 export interface DepositReturnedTokenEmailProps {
@@ -10,10 +10,9 @@ export interface DepositReturnedTokenEmailProps {
   amount?: string;
   token?: string;
   walletName?: string;
+  shortAddress?: string;
   referenceId?: string;
   date?: string;
-  /** Per-record link behind the button. */
-  url?: string;
 }
 
 export default function DepositReturnedTokenEmail({
@@ -21,9 +20,9 @@ export default function DepositReturnedTokenEmail({
   amount = "{Amount}",
   token = "{Token}",
   walletName = "{Wallet Name}",
+  shortAddress = "{Short Address}",
   referenceId = "{Reference ID}",
   date = "{Date}",
-  url = "{url}",
 }: DepositReturnedTokenEmailProps) {
   return (
     <DigitalAssetEmail
@@ -32,13 +31,11 @@ export default function DepositReturnedTokenEmail({
       rows={[
         { label: "Type", value: "Deposit" },
         { label: "Amount", value: `${amount} ${token}` },
-        { label: "To", value: walletName },
+        { label: "To", value: `${walletName} ${shortAddress}` },
         { label: "Reference ID", value: referenceId },
         { label: "Status", value: "Returned to sender" },
         { label: "Date", value: date },
       ]}
-      buttonLabel="View transaction"
-      url={url}
     />
   );
 }
