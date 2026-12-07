@@ -1,8 +1,8 @@
 import { DigitalAssetEmail } from "../../components/digital-asset-email.js";
 
 /**
- * 7.9 · Failed: not sent
- * Subject: Own wallet transfer failed - {Reference ID}
+ * 7.6 · Failed: not sent
+ * Subject: Withdrawal Could Not Be Completed
  * Figma: Phoenix › Full Crypto Build › "7 · Notifications" › node 3919:104518.
  */
 export interface FailedNotSentEmailProps {
@@ -10,11 +10,10 @@ export interface FailedNotSentEmailProps {
   amount?: string;
   token?: string;
   walletName?: string;
+  shortAddress?: string;
   fee?: string;
   referenceId?: string;
   date?: string;
-  /** Per-record link behind the button. */
-  url?: string;
 }
 
 export default function FailedNotSentEmail({
@@ -22,10 +21,10 @@ export default function FailedNotSentEmail({
   amount = "{Amount}",
   token = "{Token}",
   walletName = "{Wallet Name}",
+  shortAddress = "{Short Address}",
   fee = "{Fee}",
   referenceId = "{Reference ID}",
   date = "{Date}",
-  url = "{url}",
 }: FailedNotSentEmailProps) {
   return (
     <DigitalAssetEmail
@@ -34,14 +33,12 @@ export default function FailedNotSentEmail({
       rows={[
         { label: "Type", value: "Own wallet" },
         { label: "Amount", value: `${amount} ${token}` },
-        { label: "To", value: walletName },
+        { label: "To", value: `${walletName} ${shortAddress}` },
         { label: "Fee", value: `${fee} ${token}` },
         { label: "Reference ID", value: referenceId },
         { label: "Status", value: "Failed" },
         { label: "Date", value: date },
       ]}
-      buttonLabel="View transaction"
-      url={url}
     />
   );
 }

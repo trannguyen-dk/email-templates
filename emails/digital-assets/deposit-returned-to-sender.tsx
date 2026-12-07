@@ -1,29 +1,26 @@
 import { DigitalAssetEmail } from "../../components/digital-asset-email.js";
 
 /**
- * 7.17 · Returned: to sender
- * Subject: Deposit returned - {Reference ID}
+ * 7.12 · Returned: to sender
+ * Subject: Digital Asset Deposit Returned
  * Figma: Phoenix › Full Crypto Build › "7 · Notifications" › node 3919:105970.
  */
 export interface DepositReturnedToSenderEmailProps {
   firstName?: string;
   amount?: string;
   token?: string;
+  senderAddress?: string;
   referenceId?: string;
   date?: string;
-  senderAddress?: string;
-  /** Per-record link behind the button. */
-  url?: string;
 }
 
 export default function DepositReturnedToSenderEmail({
   firstName = "{First Name}",
   amount = "{Amount}",
   token = "{Token}",
+  senderAddress = "{Sender Address}",
   referenceId = "{Reference ID}",
   date = "{Date}",
-  senderAddress = "{Sender Address}",
-  url = "{url}",
 }: DepositReturnedToSenderEmailProps) {
   return (
     <DigitalAssetEmail
@@ -37,8 +34,6 @@ export default function DepositReturnedToSenderEmail({
         { label: "Status", value: "Returned to sender" },
         { label: "Date", value: date },
       ]}
-      buttonLabel="View transaction"
-      url={url}
     />
   );
 }

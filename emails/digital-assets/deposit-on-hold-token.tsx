@@ -1,29 +1,26 @@
 import { DigitalAssetEmail } from "../../components/digital-asset-email.js";
 
 /**
- * 7.16 · On hold: token
- * Subject: Deposit on hold - {Reference ID}
+ * 7.11 · On hold: token
+ * Subject: Digital Asset Deposit Under Review
  * Figma: Phoenix › Full Crypto Build › "7 · Notifications" › node 3919:105793.
  */
 export interface DepositOnHoldTokenEmailProps {
   firstName?: string;
   amount?: string;
   token?: string;
+  senderAddress?: string;
   referenceId?: string;
   date?: string;
-  senderAddress?: string;
-  /** Per-record link behind the button. */
-  url?: string;
 }
 
 export default function DepositOnHoldTokenEmail({
   firstName = "{First Name}",
   amount = "{Amount}",
   token = "{Token}",
+  senderAddress = "{Sender Address}",
   referenceId = "{Reference ID}",
   date = "{Date}",
-  senderAddress = "{Sender Address}",
-  url = "{url}",
 }: DepositOnHoldTokenEmailProps) {
   return (
     <DigitalAssetEmail
@@ -37,8 +34,6 @@ export default function DepositOnHoldTokenEmail({
         { label: "Status", value: "On hold" },
         { label: "Date", value: date },
       ]}
-      buttonLabel="View transaction"
-      url={url}
     />
   );
 }

@@ -58,17 +58,12 @@ import DebitedSuccessEmail from "../emails/payment/debited-success.js";
 import PendingApprovalEmail from "../emails/payment/pending-approval.js";
 import RejectedByApproverEmail from "../emails/payment/rejected-by-approver.js";
 import DaNeedsYourApprovalEmail from "../emails/digital-assets/needs-your-approval.js";
-import DaApprovedEmail from "../emails/digital-assets/approved.js";
-import DaRejectedEmail from "../emails/digital-assets/rejected.js";
-import DaCancelledEmail from "../emails/digital-assets/cancelled.js";
 import DaCompletedEmail from "../emails/digital-assets/completed.js";
 import DaFailedBalanceTooLowEmail from "../emails/digital-assets/failed-balance-too-low.js";
 import DaFailedComplianceEmail from "../emails/digital-assets/failed-compliance.js";
 import DaFailedNotSentEmail from "../emails/digital-assets/failed-not-sent.js";
 import DaFailedCannotReceiveEmail from "../emails/digital-assets/failed-cannot-receive.js";
 import DaCancelNeedsApprovalEmail from "../emails/digital-assets/cancel-needs-approval.js";
-import DaCancelledAfterApprovalEmail from "../emails/digital-assets/cancelled-after-approval.js";
-import DaCancelRejectedEmail from "../emails/digital-assets/cancel-rejected.js";
 import DaDepositCompletedEmail from "../emails/digital-assets/deposit-completed.js";
 import DaDepositOnHoldWalletEmail from "../emails/digital-assets/deposit-on-hold-wallet.js";
 import DaDepositOnHoldTokenEmail from "../emails/digital-assets/deposit-on-hold-token.js";
@@ -76,6 +71,15 @@ import DaDepositReturnedToSenderEmail from "../emails/digital-assets/deposit-ret
 import DaDepositReturnedTokenEmail from "../emails/digital-assets/deposit-returned-token.js";
 import DaTransferReceivedEmail from "../emails/digital-assets/transfer-received.js";
 import DaDepositAddressChangedEmail from "../emails/digital-assets/deposit-address-changed.js";
+import DaOwnWalletTransferCreatedEmail from "../emails/digital-assets/own-wallet-transfer-created.js";
+import DaDkClientTransferCreatedEmail from "../emails/digital-assets/dk-client-transfer-created.js";
+import DaWalletNeedsYourApprovalEmail from "../emails/digital-assets/wallet-needs-your-approval.js";
+import DaWalletApprovedEmail from "../emails/digital-assets/wallet-approved.js";
+import DaWalletRejectedEmail from "../emails/digital-assets/wallet-rejected.js";
+import DaWalletNotApprovedEmail from "../emails/digital-assets/wallet-not-approved.js";
+import DaVerifyYourWalletEmail from "../emails/digital-assets/verify-your-wallet.js";
+import DaMoreInformationNeededEmail from "../emails/digital-assets/more-information-needed.js";
+import DaWalletRequestCreatedEmail from "../emails/digital-assets/wallet-request-created.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, "..");
@@ -160,17 +164,12 @@ const templates = [
   { name: "others/merchant-settlement", element: <MerchantSettlementEmail /> },
   { name: "others/interest", element: <InterestEmail /> },
   { name: "digital-assets/needs-your-approval", element: <DaNeedsYourApprovalEmail /> },
-  { name: "digital-assets/approved", element: <DaApprovedEmail /> },
-  { name: "digital-assets/rejected", element: <DaRejectedEmail /> },
-  { name: "digital-assets/cancelled", element: <DaCancelledEmail /> },
   { name: "digital-assets/completed", element: <DaCompletedEmail /> },
   { name: "digital-assets/failed-balance-too-low", element: <DaFailedBalanceTooLowEmail /> },
   { name: "digital-assets/failed-compliance", element: <DaFailedComplianceEmail /> },
   { name: "digital-assets/failed-not-sent", element: <DaFailedNotSentEmail /> },
   { name: "digital-assets/failed-cannot-receive", element: <DaFailedCannotReceiveEmail /> },
   { name: "digital-assets/cancel-needs-approval", element: <DaCancelNeedsApprovalEmail /> },
-  { name: "digital-assets/cancelled-after-approval", element: <DaCancelledAfterApprovalEmail /> },
-  { name: "digital-assets/cancel-rejected", element: <DaCancelRejectedEmail /> },
   { name: "digital-assets/deposit-completed", element: <DaDepositCompletedEmail /> },
   { name: "digital-assets/deposit-on-hold-wallet", element: <DaDepositOnHoldWalletEmail /> },
   { name: "digital-assets/deposit-on-hold-token", element: <DaDepositOnHoldTokenEmail /> },
@@ -178,6 +177,15 @@ const templates = [
   { name: "digital-assets/deposit-returned-token", element: <DaDepositReturnedTokenEmail /> },
   { name: "digital-assets/transfer-received", element: <DaTransferReceivedEmail /> },
   { name: "digital-assets/deposit-address-changed", element: <DaDepositAddressChangedEmail /> },
+  { name: "digital-assets/own-wallet-transfer-created", element: <DaOwnWalletTransferCreatedEmail /> },
+  { name: "digital-assets/dk-client-transfer-created", element: <DaDkClientTransferCreatedEmail /> },
+  { name: "digital-assets/wallet-needs-your-approval", element: <DaWalletNeedsYourApprovalEmail /> },
+  { name: "digital-assets/wallet-approved", element: <DaWalletApprovedEmail /> },
+  { name: "digital-assets/wallet-rejected", element: <DaWalletRejectedEmail /> },
+  { name: "digital-assets/wallet-not-approved", element: <DaWalletNotApprovedEmail /> },
+  { name: "digital-assets/verify-your-wallet", element: <DaVerifyYourWalletEmail /> },
+  { name: "digital-assets/more-information-needed", element: <DaMoreInformationNeededEmail /> },
+  { name: "digital-assets/wallet-request-created", element: <DaWalletRequestCreatedEmail /> },
 ];
 
 mkdirSync(outDir, { recursive: true });

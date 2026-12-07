@@ -2,7 +2,7 @@ import { Body, Column, Container, Font, Head, Html, Row } from "@react-email/com
 
 import { fontStack } from "./email-base.js";
 import { EmailBody, type EmailBodyProps } from "./email-body.js";
-import { EmailFooter } from "./email-footer.js";
+import { EmailFooter, type EmailFooterProps } from "./email-footer.js";
 import { EmailHeader } from "./email-header.js";
 
 /**
@@ -19,9 +19,11 @@ import { EmailHeader } from "./email-header.js";
 export interface EmailLayoutProps extends EmailBodyProps {
   /** Overrides the header wordmark dimensions, e.g. to keep the asset's true ratio. */
   logoSize?: { width: number; height: number };
+  /** Footer overrides, e.g. the support phone or another entity's legal lines. */
+  footer?: EmailFooterProps;
 }
 
-export function EmailLayout({ statusIconUrl, iconSize, logoSize, children }: EmailLayoutProps) {
+export function EmailLayout({ statusIconUrl, iconSize, logoSize, footer, children }: EmailLayoutProps) {
   return (
     <Html lang="en">
       <Head>
@@ -47,7 +49,7 @@ export function EmailLayout({ statusIconUrl, iconSize, logoSize, children }: Ema
                 {children}
               </EmailBody>
 
-              <EmailFooter />
+              <EmailFooter {...footer} />
             </Column>
           </Row>
         </Container>
@@ -59,7 +61,7 @@ export function EmailLayout({ statusIconUrl, iconSize, logoSize, children }: Ema
 /** Sections, for anything that needs them without the document shell. */
 export { EmailHeader } from "./email-header.js";
 export { EmailBody, type EmailBodyProps } from "./email-body.js";
-export { EmailFooter, type EmailFooterProps } from "./email-footer.js";
+export { DK_BANK_LEGAL_LINES, EmailFooter, type EmailFooterProps } from "./email-footer.js";
 
 /** Foundation re-exported so templates keep a single import site. */
 export {

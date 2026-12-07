@@ -1,29 +1,26 @@
 import { DigitalAssetEmail } from "../../components/digital-asset-email.js";
 
 /**
- * 7.10 · Failed: can’t receive
- * Subject: Transfer failed - {Reference ID}
+ * 7.7 · Failed: can’t receive
+ * Subject: Transfer Could Not Be Completed
  * Figma: Phoenix › Full Crypto Build › "7 · Notifications" › node 3919:104704.
  */
 export interface FailedCannotReceiveEmailProps {
   firstName?: string;
   amount?: string;
   token?: string;
+  companyName?: string;
   referenceId?: string;
   date?: string;
-  companyName?: string;
-  /** Per-record link behind the button. */
-  url?: string;
 }
 
 export default function FailedCannotReceiveEmail({
   firstName = "{First Name}",
   amount = "{Amount}",
   token = "{Token}",
+  companyName = "{Company Name}",
   referenceId = "{Reference ID}",
   date = "{Date}",
-  companyName = "{Company Name}",
-  url = "{url}",
 }: FailedCannotReceiveEmailProps) {
   return (
     <DigitalAssetEmail
@@ -37,8 +34,6 @@ export default function FailedCannotReceiveEmail({
         { label: "Status", value: "Failed" },
         { label: "Date", value: date },
       ]}
-      buttonLabel="View transaction"
-      url={url}
     />
   );
 }
